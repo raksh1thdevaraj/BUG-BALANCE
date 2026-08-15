@@ -1,0 +1,117 @@
+{
+  "datasetVersion": "1.0.0",
+  "trainedAt": "2026-08-15T04:44:21Z",
+  "trainingRecords": 74,
+  "testingRecords": 17,
+  "trainingTimeSec": 1.15,
+  "inferenceLatencyMs": 2.03,
+  "modelSizeMb": 0.04,
+  "issueType": {
+    "accuracy": 0.9412,
+    "precision": 0.9444,
+    "recall": 0.9444,
+    "macroF1": 0.9333,
+    "weightedF1": 0.9412,
+    "weightedPrecision": 0.9608,
+    "weightedRecall": 0.9412,
+    "classes": [
+      "BUG",
+      "FEATURE",
+      "DOCUMENTATION",
+      "QUESTION",
+      "PERFORMANCE",
+      "SECURITY"
+    ],
+    "confusionMatrix": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    ]
+  },
+  "priority": {
+    "accuracy": 0.5882,
+    "precision": 0.425,
+    "recall": 0.4125,
+    "macroF1": 0.4023,
+    "weightedF1": 0.5534,
+    "weightedPrecision": 0.5627,
+    "weightedRecall": 0.5882,
+    "classes": [
+      "LOW",
+      "MEDIUM",
+      "HIGH",
+      "CRITICAL"
+    ],
+    "confusionMatrix": [
+      [
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

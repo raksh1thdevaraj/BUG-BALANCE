@@ -1,0 +1,35 @@
+# Environment files
+.env
+.env.local
+.env.development
+.env.production
+!.env.example
+
+# Maven / Java build artifacts
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Node / React build artifacts
+node_modules/
+dist/
+build/
+.output/
+.vite/
+
+# IDE & Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Database / temporary data
+*.db
+*.sqlite

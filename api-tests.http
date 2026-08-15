@@ -1,0 +1,77 @@
+### 1. Health Check
+GET http://localhost:8080/api/health
+Accept: application/json
+
+### 2. Login (Admin)
+# @name login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@bugbalance.org",
+  "password": "admin123"
+}
+
+### Store token from login response
+@authToken = {{login.response.body.data.token}}
+
+### 3. Import Historical Issues (Admin Only)
+POST http://localhost:8080/api/issues/import
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "source": "github",
+  "repo": "spring-projects/spring-boot"
+}
+
+### 4. Browse Issue Queue
+GET http://localhost:8080/api/issues?status=OPEN&page=0&size=10
+Authorization: Bearer {{authToken}}
+
+### 5. Get Single Issue Details
+GET http://localhost:8080/api/issues/1
+Authorization: Bearer {{authToken}}
+
+### 6. Get Ranked Assignee Recommendations
+GET http://localhost:8080/api/issues/1/suggestions?strategy=WORKLOAD_AWARE
+Authorization: Bearer {{authToken}}
+
+### 7. Accept Recommendation / Record Assignment
+POST http://localhost:8080/api/assignments
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "issueId": 1,
+  "developerId": 1,
+  "matchedTopSuggestion": true
+}
+
+### 8. Manual Override Assignment
+PUT http://localhost:8080/api/assignments/1/override
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "developerId": 2,
+  "reason": "Manual workload override by Team Lead"
+}
+
+### 9. Get Developer Workload
+GET http://localhost:8080/api/developers/1/workload
+Authorization: Bearer {{authToken}}
+
+### 10. Run Research Offline Evaluation & Lambda Sweep
+POST http://localhost:8080/api/evaluation/run
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "strategies": ["RANDOM", "ACCURACY_ONLY", "WORKLOAD_AWARE"],
+  "lambdaValues": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+}
+
+### 11. Fetch Evaluation Results for Dashboard
+GET http://localhost:8080/api/evaluation/results
+Authorization: Bearer {{authToken}}
